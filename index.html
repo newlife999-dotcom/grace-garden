@@ -98,7 +98,9 @@ input[type=file]{display:none}
 <p class="note" id="resetsay" style="text-align:center"></p></div>
 </div>
 <div id="err"></div><script>window.onerror=function(m,u,l){var e=document.getElementById("err");e.style.display="block";e.textContent="網頁錯誤（請截圖給老師）："+m+" @"+l;};</script>
-<script>{
+<script>(function(){
+var render,draw;
+
 const W=[
 ["我是上帝所愛的孩子","自我價值","因我看你為寶為尊，又因我愛你。","以賽亞書 43:4（節錄）","耶穌愛我","你最喜歡自己哪裡？","你是獨一無二的寶貝。"],
 ["上帝知道我的心情","情緒覺察","耶和華啊，你已經鑒察我，認識我。我坐下，我起來，你都曉得。","詩篇 139:1–2","小小的夢想","誰曾經對你很好？","你的每一種心情，都值得被聽見。"],
@@ -121,7 +123,7 @@ let planted=[];try{planted=JSON.parse(localStorage.getItem('garden12')||'[]')}ca
 const save=()=>{try{localStorage.setItem('garden12',JSON.stringify(planted))}catch(e){}};
 let wk=0,done=new Set();
 const mark=i=>{done.add(i);$('c'+i).classList.add('done');$('bub').textContent=bubs[i]+' 🐾'};
-function render(){
+render=function(){
   const w=W[wk];
   $('weeks').innerHTML=W.map((x,i)=>`<button role="tab" aria-selected="${i===wk}" class="${i===wk?'on main':''} ${planted.includes(i)?'planted':''}" data-w="${i}">第${i+1}週</button>`).join('');
   $('theme').innerHTML=`<span class="goal">第 ${wk+1} 週・${w[1]}</span><h2>${w[0]}</h2><q>${w[2]}</q><small>${w[3]}</small>`;
@@ -145,7 +147,7 @@ function render(){
   $('bub').textContent=wk===11?'十二週了！我們一起回頭看看你長大了多少 🌈':'嗨！我是小柴，今天陪你一起收藏這一週的感恩 🌼';
   draw();
 }
-function draw(){
+draw=function(){
   const n=planted.length;let s=`<circle cx="580" cy="46" r="${20+n*1.6}" fill="#f2c94c" opacity=".9"/><rect y="176" width="640" height="60" fill="#9fc28f"/><ellipse cx="320" cy="178" rx="360" ry="16" fill="#b5d3a3"/>`;
   const cols=["#e8968f","#f2c94c","#c9a6e0","#f4a7c0","#ffffff","#f7b267","#a0c4ff","#ffadad","#caffbf","#ffd6a5","#bdb2ff","#ff8fab"];
   for(let i=0;i<12;i++){const x=34+i*52.5,h=58+(i%3)*16;
@@ -177,4 +179,4 @@ $('seed').addEventListener('click',()=>{if(!planted.includes(wk)){planted.push(w
 let armed=false;$('reset').addEventListener('click',()=>{if(!armed){armed=true;$('resetsay').textContent='再按一次就會清除這台 iPad 上的花園紀錄。';setTimeout(()=>{armed=false;$('resetsay').textContent=''},4000);return}planted=[];save();armed=false;$('resetsay').textContent='已清除。';render()});
 const m=location.hash.match(/^#week-(\d+)$/);if(m&&+m[1]>=1&&+m[1]<=12)wk=+m[1]-1;
 try{render()}catch(err){window.onerror(String(err),'',0)}
-}</script></body></html>
+})();</script></body></html>
