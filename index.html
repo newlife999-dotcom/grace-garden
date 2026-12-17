@@ -44,7 +44,9 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 .q .tag{font-size:13px;background:var(--sun);color:#3a3a1a;border-radius:99px;padding:1px 10px;margin-left:6px;vertical-align:middle;font-weight:700}
 .mic{flex:none;width:58px;height:58px;border-radius:50%;background:var(--soft);color:var(--sage);display:grid;place-items:center;cursor:pointer}
 .mic:active{transform:scale(.94)}.mic{border:0;padding:0;min-height:0}.mic.rec{background:#e8665f;color:#fff;animation:pulse 1s infinite}@keyframes pulse{50%{box-shadow:0 0 0 10px rgba(232,102,95,.25)}}
-.list{flex-basis:100%}.list:empty{display:none}.list audio,.list video{width:100%;max-height:200px;margin-top:4px}
+.list{flex-basis:100%}.list:empty{display:none}.list audio,.list video,.rv audio,.rv video{width:100%;max-height:200px;margin-top:4px}
+.clip{background:var(--soft);border-radius:16px;padding:8px 12px;margin-top:8px}.clip .meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px}.clip .meta span{flex:1}.clip a,.clip button{font-size:14px;min-height:40px;padding:4px 12px;border-radius:12px;text-decoration:none;color:var(--ink);border:2px solid var(--card);background:var(--card);display:inline-flex;align-items:center}
+.rv h4{font:700 19px/1.3 "Noto Serif TC",serif;margin:16px 0 4px}.rv .qt{font-size:15px;font-weight:700;margin-top:8px}
 .note{font-size:15px;opacity:.75;margin:8px 0 0}
 .row{display:flex;flex-wrap:wrap;gap:10px}
 .prayer{white-space:pre-line;background:var(--soft);border-radius:18px;padding:16px;margin-top:12px}
@@ -73,7 +75,7 @@ input[type=file]{display:none}
 <div class="card" id="c3"><h3><span class="n">3</span>第三站｜我的聲音寶盒</h3>
 <p style="margin:0">不用寫字，用說的就好。不必每題都回答，說一句話也很棒！</p>
 <div id="qs"></div>
-<p class="note">按一下麥克風開始錄音（變紅色），再按一下停止，就可以回聽。第一次會詢問麥克風權限，請按「允許」。錄好的只留在這台 iPad 的這個畫面，不會上傳；換週或關掉頁面就會消失。</p></div>
+<p class="note">按一下麥克風開始錄音（變紅色），再按一下停止。錄音會<b>自動保存在這台 iPad</b>，關掉網頁也不會消失；按「存到檔案」可以另外備份一份。第一次會詢問麥克風權限，請按「允許」。</p></div>
 
 <div class="card" id="c4"><h3><span class="n">4</span>第四站｜我的心願與祝福</h3>
 <p style="margin:0 0 10px;font-size:20px">今天，你有什麼想祈禱或許願的事情呢？</p>
@@ -96,6 +98,9 @@ input[type=file]{display:none}
 <p class="bless" id="bless"></p>
 <div class="row" style="justify-content:center;margin-top:8px"><button id="reset" style="font-size:15px;min-height:44px">老師用：清除花園紀錄</button></div>
 <p class="note" id="resetsay" style="text-align:center"></p></div>
+<div class="card" id="c6"><h3><span class="n">♪</span>我的聲音回憶錄</h3>
+<p style="margin:0 0 10px">回聽每一週錄下的聲音，看看自己一路走來的成長。</p>
+<button class="main" id="rvbtn">🎧 打開回憶錄</button><div class="rv" id="rv"></div></div>
 </div>
 <div id="err"></div><script>window.onerror=function(m,u,l){var e=document.getElementById("err");e.style.display="block";e.textContent="網頁錯誤（請截圖給老師）："+m+" @"+l;};</script>
 <script>(function(){
@@ -129,7 +134,7 @@ render=function(){
   $('theme').innerHTML=`<span class="goal">第 ${wk+1} 週・${w[1]}</span><h2>${w[0]}</h2><q>${w[2]}</q><small>${w[3]}</small>`;
   $('songname').textContent='今日詩歌：'+w[4];
   $('song').href='https://www.youtube.com/results?search_query='+encodeURIComponent(w[4]+' 詩歌');
-  const qs=[w[5],...base];
+  const qs=[w[5]].concat(base);qsNow=qs;
   $('qs').innerHTML=qs.map((q,i)=>`<div class="q"><button class="mic" data-i="${i}" aria-label="錄音：${q}"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><p>${q}${i===0?'<span class="tag">本週主題</span>':''}<small>口述錄音・約30～60秒</small></p><input type="file" id="f${i}" accept="audio/*,video/*" capture="user"><div class="list" id="l${i}"></div></div>`).join('');
   $('teatext').textContent=`親愛的天父：
 謝謝祢創造了這個獨一無二的孩子。
@@ -146,6 +151,7 @@ render=function(){
   $('bless').textContent=planted.includes(wk)?'🌸 '+w[6]:'';
   $('bub').textContent=wk===11?'十二週了！我們一起回頭看看你長大了多少 🌈':'嗨！我是小柴，今天陪你一起收藏這一週的感恩 🌼';
   draw();
+  if(typeof loadWeek==='function'&&db)loadWeek();
 }
 draw=function(){
   const n=planted.length;let s=`<circle cx="580" cy="46" r="${20+n*1.6}" fill="#f2c94c" opacity=".9"/><rect y="176" width="640" height="60" fill="#9fc28f"/><ellipse cx="320" cy="178" rx="360" ry="16" fill="#b5d3a3"/>`;
@@ -161,7 +167,30 @@ $('moods').innerHTML=moods.map(m=>`<button data-m="${m[1]}"><b>${m[0]}</b>${m[1]
 $('moods').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('moods').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));$('moodsay').textContent=say[b.dataset.m];mark(1)});
 $('song').addEventListener('click',()=>mark(2));$('songdone').addEventListener('click',()=>mark(2));
 let rec=null,recBtn=null,chunks=[];
-const addClip=(i,blob,isVid)=>{const v=document.createElement(isVid?'video':'audio');v.controls=true;v.playsInline=true;v.src=URL.createObjectURL(blob);$('l'+i).appendChild(v);mark(3)};
+var db=null,dbq=[];
+try{var rq=indexedDB.open('graceGarden',1);rq.onupgradeneeded=function(){var d=rq.result;if(!d.objectStoreNames.contains('clips'))d.createObjectStore('clips',{keyPath:'id',autoIncrement:true})};rq.onsuccess=function(){db=rq.result;dbq.forEach(function(f){f()});dbq=[];loadWeek()};rq.onerror=function(){showMsg('這台 iPad 無法保存錄音，請記得按「存到檔案」備份。')}}catch(err){}
+function withDb(f){if(db)f();else dbq.push(f)}
+function showMsg(t){var e=$('err');e.style.display='block';e.textContent=t;setTimeout(function(){e.style.display='none'},6000)}
+function today(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function extOf(t){t=t||'';return t.indexOf('webm')>=0?'webm':t.indexOf('quicktime')>=0?'mov':t.indexOf('video')>=0?'mp4':'m4a'}
+function clipEl(c,onDel){var blob=new Blob([c.data],{type:c.type});var url=URL.createObjectURL(blob);var w=document.createElement('div');w.className='clip';
+  var v=document.createElement(c.type.indexOf('video')===0?'video':'audio');v.controls=true;v.playsInline=true;v.src=url;
+  var m=document.createElement('div');m.className='meta';var sp=document.createElement('span');sp.textContent='🗓 '+c.date;m.appendChild(sp);
+  var a=document.createElement('a');a.href=url;a.download='恩典小花園-第'+(c.week+1)+'週-第'+(c.q+1)+'題-'+c.date+'.'+extOf(c.type);a.textContent='存到檔案';m.appendChild(a);
+  var del=document.createElement('button');del.textContent='刪除';var armedDel=false;del.addEventListener('click',function(){if(!armedDel){armedDel=true;del.textContent='再按一次刪除';setTimeout(function(){armedDel=false;del.textContent='刪除'},4000);return}
+    withDb(function(){var tx=db.transaction('clips','readwrite');tx.objectStore('clips')['delete'](c.id);tx.oncomplete=function(){w.parentNode&&w.parentNode.removeChild(w);if(onDel)onDel()}})});m.appendChild(del);
+  w.appendChild(v);w.appendChild(m);return w}
+function allClips(cb){withDb(function(){var out=[];var cur=db.transaction('clips').objectStore('clips').openCursor();cur.onsuccess=function(){var c=cur.result;if(c){out.push(c.value);c['continue']()}else cb(out)}})}
+function loadWeek(){var w0=wk;allClips(function(list){if(w0!==wk)return;list.forEach(function(c){if(c.week===wk){var L=$('l'+c.q);if(L)L.appendChild(clipEl(c))}})})}
+const addClip=function(i,blob){var fr=new FileReader();fr.onload=function(){var c={week:wk,q:+i,qtext:qsNow[+i],date:today(),type:blob.type||'audio/mp4',data:fr.result};
+  var show=function(){$('l'+i).appendChild(clipEl(c));mark(3)};
+  if(!db){show();showMsg('這次錄音沒有保存成功，請按「存到檔案」備份。');return}
+  var tx=db.transaction('clips','readwrite');var r=tx.objectStore('clips').add(c);r.onsuccess=function(){c.id=r.result};tx.oncomplete=show;tx.onerror=function(){show();showMsg('這次錄音沒有保存成功，請按「存到檔案」備份。')}};fr.readAsArrayBuffer(blob)};
+var qsNow=[];
+$('rvbtn').addEventListener('click',function(){var R=$('rv');if(R.childNodes.length){R.innerHTML='';$('rvbtn').textContent='🎧 打開回憶錄';return}
+  $('rvbtn').textContent='收起回憶錄';allClips(function(list){if(!list.length){R.innerHTML='<p class="note">還沒有錄音喔，從第三站開始錄下你的聲音吧！</p>';return}
+    for(var w=0;w<12;w++){var cs=list.filter(function(c){return c.week===w});if(!cs.length)continue;var h=document.createElement('h4');h.textContent='第'+(w+1)+'週・'+W[w][0];R.appendChild(h);
+      cs.forEach(function(c){var t=document.createElement('div');t.className='qt';t.textContent=c.qtext||'';R.appendChild(t);R.appendChild(clipEl(c))})}})});
 $('qs').addEventListener('click',function(e){const b=e.target.closest('.mic');if(!b)return;const i=b.dataset.i;
   if(rec&&recBtn===b){rec.stop();return}
   if(rec)return;
@@ -169,9 +198,9 @@ $('qs').addEventListener('click',function(e){const b=e.target.closest('.mic');if
   recBtn=b;rec={stop:function(){}};
   navigator.mediaDevices.getUserMedia({audio:true}).then(function(st){chunks=[];const r=new MediaRecorder(st);rec=r;b.classList.add('rec');$('bub').textContent='我在認真聽喔……🐾';
     r.ondataavailable=function(ev){if(ev.data&&ev.data.size)chunks.push(ev.data)};
-    r.onstop=function(){st.getTracks().forEach(function(t){t.stop()});b.classList.remove('rec');addClip(i,new Blob(chunks,{type:r.mimeType||'audio/mp4'}),false);rec=null;recBtn=null};
+    r.onstop=function(){st.getTracks().forEach(function(t){t.stop()});b.classList.remove('rec');addClip(i,new Blob(chunks,{type:r.mimeType||'audio/mp4'}));rec=null;recBtn=null};
     r.start()}).catch(function(){rec=null;recBtn=null;$('f'+i).click()})});
-$('qs').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const i=e.target.id.slice(1);const v=document.createElement(f.type.startsWith('video')?'video':'audio');v.controls=true;v.playsInline=true;v.src=URL.createObjectURL(f);$('l'+i).appendChild(v);e.target.value='';mark(3)});
+$('qs').addEventListener('change',function(e){var f=e.target.files&&e.target.files[0];if(!f)return;var i=e.target.id.slice(1);addClip(i,f);e.target.value=''});
 $('kidp').addEventListener('click',()=>{$('kidtext').hidden=!$('kidtext').hidden});
 $('teap').addEventListener('click',()=>{$('teatext').hidden=!$('teatext').hidden});
 $('praydone').addEventListener('click',()=>mark(4));
