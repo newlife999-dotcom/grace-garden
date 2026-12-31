@@ -49,7 +49,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 .bday{border:3px solid #f7c6d3}
 .bset label{font-size:16px;display:flex;align-items:center;gap:8px}.bset input{font:inherit;font-size:16px;width:7.5em;min-height:44px;border:2px solid var(--soft);border-radius:12px;padding:4px 10px;background:var(--card);color:var(--ink)}.bset input[type=number]{width:4.5em}
 .bigname{font:700 clamp(26px,5vw,36px)/1.25 "Noto Serif TC",serif;text-align:center;margin:12px 0 4px;color:#c8577a}
-.cake{position:relative;height:250px;max-width:460px;margin:0 auto}.cake svg{position:absolute;top:0;left:0;width:100%;height:100%;cursor:pointer}
+.cake{position:relative;height:clamp(300px,52vw,420px);max-width:600px;margin:0 auto}.cake svg{position:absolute;top:0;left:0;width:100%;height:100%;cursor:pointer}
 .fl{transform-origin:center bottom;animation:flick .5s ease-in-out infinite alternate}@keyframes flick{to{transform:scale(1.08,.92)}}
 .bsteps{margin-top:8px}.bstep{display:flex;gap:12px;padding:12px 0;border-top:1px dashed var(--soft)}.bstep>b{flex:none;width:32px;height:32px;border-radius:50%;background:#f7c6d3;color:#7a2a44;display:grid;place-items:center;font-size:16px}.bstep>div{flex:1}.bstep p{margin:0 0 8px;font-size:19px;font-weight:700}.bstep p.note{font-size:15px;font-weight:400}
 .wishes{display:flex;flex-direction:column;gap:6px;margin-bottom:4px}.wishes span{background:#fff4d6;color:#5a4a1a;border-radius:12px;padding:6px 12px;font-size:16px}
@@ -80,7 +80,7 @@ input[type=file]{position:absolute;width:1px;height:1px;opacity:0;overflow:hidde
 <h3><span class="n">🎂</span>生日驚喜派對</h3>
 <div class="row bset"><label>壽星名字 <input id="bname" maxlength="8" placeholder="壽星" autocomplete="off"></label><label>幾歲 <input id="bage" type="number" min="1" max="15" inputmode="numeric" placeholder="10"></label></div>
 <p class="bigname" id="bhello">祝 壽星 生日快樂！</p>
-<div class="cake"><svg id="cake" viewBox="0 0 400 250" role="img" aria-label="生日蛋糕，點一下可以吹蠟燭"></svg></div>
+<div class="cake"><svg id="cake" viewBox="0 0 400 330" role="img" aria-label="生日蛋糕，點一下可以吹蠟燭"></svg></div>
 <div class="bsteps">
 <div class="bstep"><b>1</b><div><p>點亮蠟燭</p><button class="main" id="light">🔥 點蠟燭</button></div></div>
 <div class="bstep"><b>2</b><div><p>一起唱生日快樂歌</p><div class="row"><a class="btn" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=%E7%94%9F%E6%97%A5%E5%BF%AB%E6%A8%82%E6%AD%8C+%E5%85%92%E7%AB%A5">🎵 生日快樂歌</a><a class="btn" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=%E9%A1%98%E4%B8%BB%E8%B3%9C%E7%A6%8F%E4%BF%9D%E8%AD%B7%E4%BD%A0+%E8%A9%A9%E6%AD%8C">🎵 願主賜福保護你</a></div></div></div>
@@ -280,16 +280,34 @@ function bAge(){var a=parseInt($('bage').value,10);return a>0&&a<16?a:0}
 function bText(){var n=bName();$('bhello').textContent='祝 '+n+' 生日快樂！';$('bctitle').textContent='給 '+n+' 的生日祝福';
   $('bcmsg').textContent='小柴和老師想對你說：謝謝你來到這個世界。新的一歲，願你知道自己一直被愛著；難過的時候不孤單，開心的時候有人陪你一起笑。你許下的願望，上帝都聽見了。';
   var a=bAge();$('bptext').textContent='親愛的天父：\n謝謝祢在'+(a?a+'年前':'那一天')+'，把'+n+'帶到這個世界上，\n謝謝祢創造了獨一無二的他。\n新的一歲，求祢保守他平安、健康，\n害怕的時候給他勇氣，難過的時候安慰他，\n讓他常常感受到自己被愛。\n也求祢記念他今天許下的願望，\n照著祢美好的心意帶領他。\n願他的心裡充滿平安和喜樂，\n一天比一天更認識祢的愛。\n奉主耶穌基督的名禱告，阿們。'}
-function drawCake(){var a=bAge(),nc=a?Math.min(a,12):5,s='',x0=130,x1=270;
-  s+='<ellipse cx="200" cy="226" rx="150" ry="18" fill="#e9e2d6"/><ellipse cx="200" cy="222" rx="140" ry="14" fill="#fff"/>';
-  s+='<rect x="80" y="150" width="240" height="72" rx="14" fill="#f4a7c0"/><rect x="80" y="150" width="240" height="18" rx="9" fill="#fbd3df"/>';
-  s+='<rect x="110" y="100" width="180" height="56" rx="12" fill="#fff4d6"/><path d="M110 112 Q125 128 140 112 Q155 128 170 112 Q185 128 200 112 Q215 128 230 112 Q245 128 260 112 Q275 128 290 112 L290 104 Q290 100 286 100 L114 100 Q110 100 110 104 Z" fill="#fff"/>';
-  var sp=['#7da86f','#f2c94c','#a0c4ff','#e8665f','#c9a6e0'];for(var k=0;k<14;k++)s+='<rect x="'+(92+k*16)+'" y="'+(178+(k%3)*12)+'" width="7" height="3" rx="1.5" fill="'+sp[k%5]+'" transform="rotate('+((k*37)%60-30)+' '+(95+k*16)+' '+(180+(k%3)*12)+')"/>';
-  s+='<text x="200" y="205" text-anchor="middle" font-size="20" font-weight="700" fill="#fff" font-family="Noto Sans TC">Happy Birthday</text>';
-  for(var c=0;c<nc;c++){var x=nc===1?200:x0+(x1-x0)*c/(nc-1);
-    s+='<rect x="'+(x-4)+'" y="62" width="8" height="40" rx="3" fill="'+(c%2?'#a0c4ff':'#f7d08a')+'"/><path d="M'+(x-4)+' 72 L'+(x+4)+' 66 M'+(x-4)+' 84 L'+(x+4)+' 78 M'+(x-4)+' 96 L'+(x+4)+' 90" stroke="#fff" stroke-width="2"/><line x1="'+x+'" y1="62" x2="'+x+'" y2="56" stroke="#5a4a3a" stroke-width="1.5"/>';
-    if(lit&&!blown)s+='<g class="fl" style="transform-box:fill-box"><ellipse cx="'+x+'" cy="46" rx="7" ry="12" fill="#f7a23b"/><ellipse cx="'+x+'" cy="49" rx="3.5" ry="7" fill="#fff1a8"/></g>';
-    if(blown)s+='<path d="M'+x+' 54 q-6 -8 0 -16 q6 -8 0 -16" stroke="#c9c9c9" stroke-width="2" fill="none" opacity=".7"/>'}
+function drawCake(){var a=bAge(),nc=a?Math.min(a,12):5,s='',R='#c8372d',K='#2b2220',Y='#f2c14e',Wt='#fffaf0',C='#fff3dc';
+  var dia=function(cx,cy,w,h,f){return '<path d="M'+cx+' '+(cy-h/2)+' L'+(cx+w/2)+' '+cy+' L'+cx+' '+(cy+h/2)+' L'+(cx-w/2)+' '+cy+' Z" fill="'+f+'"/>'};
+  var drip=function(x0,x1,y,col){var d='M'+x0+' '+(y-6)+' L'+x1+' '+(y-6)+' L'+x1+' '+(y+4),n=Math.round((x1-x0)/22);for(var k=n;k>0;k--){var xa=x0+(x1-x0)*k/n,xb=x0+(x1-x0)*(k-1)/n,dep=(k%2?14:7);d+=' Q'+((xa+xb)/2)+' '+(y+4+dep)+' '+xb+' '+(y+4)}return '<path d="'+d+' Z" fill="'+col+'"/>'};
+  s+='<defs><clipPath id="t1"><rect x="50" y="228" width="300" height="80" rx="18"/></clipPath><clipPath id="t2"><rect x="88" y="160" width="224" height="72" rx="16"/></clipPath><clipPath id="t3"><rect x="124" y="104" width="152" height="60" rx="14"/></clipPath></defs>';
+  s+='<ellipse cx="200" cy="318" rx="185" ry="16" fill="#000" fill-opacity=".08"/><ellipse cx="200" cy="312" rx="178" ry="15" fill="#e9e2d6"/><ellipse cx="200" cy="308" rx="168" ry="12" fill="#fff"/>';
+  // bottom tier: cream with red woven band of nested diamonds
+  s+='<rect x="50" y="228" width="300" height="80" rx="18" fill="'+C+'"/><g clip-path="url(#t1)"><rect x="50" y="250" width="300" height="38" fill="'+R+'"/><rect x="50" y="250" width="300" height="4" fill="'+K+'"/><rect x="50" y="284" width="300" height="4" fill="'+K+'"/>';
+  for(var x=62;x<350;x+=28){s+=dia(x,269,24,28,K)+dia(x,269,16,19,Y)+dia(x,269,7,9,R)}
+  for(x=76;x<350;x+=28){s+=dia(x,257,8,6,Wt)+dia(x,281,8,6,Wt)}
+  s+='</g>';
+  var beads=['#e8665f','#f2c14e','#4f8fbf','#7da86f','#fffaf0','#c8372d'];for(var b=0;b<15;b++)s+='<circle cx="'+(66+b*19.5)+'" cy="298" r="5.5" fill="'+beads[b%6]+'" stroke="'+K+'" stroke-width="1"/><circle cx="'+(64.5+b*19.5)+'" cy="296.5" r="1.6" fill="#fff" opacity=".7"/>';
+  s+=drip(50,350,230,Wt);
+  // middle tier: red with black-yellow zigzag band
+  s+='<rect x="88" y="160" width="224" height="72" rx="16" fill="'+R+'"/><g clip-path="url(#t2)"><rect x="88" y="186" width="224" height="26" fill="'+K+'"/>';
+  var zz='M88 208';for(x=88;x<=316;x+=16)zz+=' L'+(x+8)+' 190 L'+(x+16)+' 208';s+='<path d="'+zz+'" fill="none" stroke="'+Y+'" stroke-width="4" stroke-linejoin="round"/>';
+  var zz2='M88 212';for(x=88;x<=316;x+=16)zz2+=' L'+(x+8)+' 196 L'+(x+16)+' 212';s+='<path d="'+zz2+'" fill="none" stroke="'+Wt+'" stroke-width="1.5" opacity=".8"/>';
+  for(x=100;x<312;x+=16)s+='<circle cx="'+x+'" cy="224" r="2" fill="'+Y+'"/>';
+  s+='</g>'+drip(88,312,162,Wt);
+  // top tier: cream with small diamond row and 生日快樂
+  s+='<rect x="124" y="104" width="152" height="60" rx="14" fill="'+C+'"/><g clip-path="url(#t3)"><rect x="124" y="150" width="152" height="14" fill="'+K+'"/>';
+  for(x=132;x<276;x+=12)s+=dia(x,157,9,10,(x/12)%2<1?R:Y);
+  s+='</g>'+drip(124,276,106,Wt);
+  s+='<text x="200" y="138" text-anchor="middle" font-size="19" font-weight="700" fill="'+R+'" font-family="Noto Serif TC,Noto Sans TC,serif">生日快樂</text>';
+  // candles
+  var x0=nc>8?132:142,x1=nc>8?268:258;for(var c=0;c<nc;c++){var cx=nc===1?200:x0+(x1-x0)*c/(nc-1);
+    s+='<rect x="'+(cx-4.5)+'" y="62" width="9" height="44" rx="3" fill="'+(c%2?Wt:Y)+'" stroke="'+K+'" stroke-width=".8"/><path d="M'+(cx-4.5)+' 74 L'+(cx+4.5)+' 68 M'+(cx-4.5)+' 88 L'+(cx+4.5)+' 82 M'+(cx-4.5)+' 102 L'+(cx+4.5)+' 96" stroke="'+R+'" stroke-width="2.2"/><line x1="'+cx+'" y1="62" x2="'+cx+'" y2="55" stroke="#5a4a3a" stroke-width="1.6"/>';
+    if(lit&&!blown)s+='<g class="fl" style="transform-box:fill-box"><ellipse cx="'+cx+'" cy="44" rx="6.5" ry="12" fill="#f7a23b"/><ellipse cx="'+cx+'" cy="47" rx="3.3" ry="7.5" fill="#fff1a8"/></g>';
+    if(blown)s+='<path d="M'+cx+' 53 q-6 -8 0 -16 q6 -8 0 -16" stroke="#c9c9c9" stroke-width="2" fill="none" opacity=".7"/>'}
   $('cake').innerHTML=s}
 function confetti(){try{if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return}catch(err){}
   var box=$('confetti'),cols=['#f4a7c0','#f2c94c','#a0c4ff','#7da86f','#e8665f','#c9a6e0'];
@@ -309,6 +327,7 @@ function listenBlow(){if(!lit){$('blownote').textContent='要先點蠟燭喔！�
       if(hits>=4){stop();blowOut();return}
       if(Date.now()-t0>9000){listening=false;stop();$('blownote').textContent='沒聽到吹氣聲，再按一次吹蠟燭，或直接點蛋糕也可以喔！';return}
       requestAnimationFrame(tick)})()}).catch(function(){listening=false;$('blownote').textContent='直接點一下蛋糕，就能吹熄蠟燭喔！'})}
+try{var qn=(location.search.match(/[?&]name=([^&]+)/)||[])[1];if(qn){localStorage.setItem('bdayName',decodeURIComponent(qn.replace(/\+/g,' ')).slice(0,8));try{history.replaceState(null,'',location.pathname+location.hash)}catch(e2){}}}catch(err){}
 try{$('bname').value=localStorage.getItem('bdayName')||'';$('bage').value=localStorage.getItem('bdayAge')||''}catch(err){}
 $('bname').addEventListener('input',function(){try{localStorage.setItem('bdayName',$('bname').value)}catch(err){}bText()});
 $('bage').addEventListener('input',function(){try{localStorage.setItem('bdayAge',$('bage').value)}catch(err){}drawCake();bText()});
