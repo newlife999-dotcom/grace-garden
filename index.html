@@ -46,6 +46,16 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 .mic:active{transform:scale(.94)}.mic{border:0;padding:0;min-height:0}.mic.rec{background:#e8665f;color:#fff;animation:pulse 1s infinite}@keyframes pulse{50%{box-shadow:0 0 0 10px rgba(232,102,95,.25)}}
 .list{flex-basis:100%}.list:empty{display:none}.list audio,.list video,.rv audio,.rv video{width:100%;max-height:200px;margin-top:4px}
 .imp{flex:none;font-size:14px;border:2px solid var(--soft);border-radius:12px;padding:6px 10px;min-height:40px;display:inline-flex;align-items:center;opacity:.8}
+.bday{border:3px solid #f7c6d3}
+.bset label{font-size:16px;display:flex;align-items:center;gap:8px}.bset input{font:inherit;font-size:16px;width:7.5em;min-height:44px;border:2px solid var(--soft);border-radius:12px;padding:4px 10px;background:var(--card);color:var(--ink)}.bset input[type=number]{width:4.5em}
+.bigname{font:700 clamp(26px,5vw,36px)/1.25 "Noto Serif TC",serif;text-align:center;margin:12px 0 4px;color:#c8577a}
+.cake{position:relative;height:250px;max-width:460px;margin:0 auto}.cake svg{position:absolute;top:0;left:0;width:100%;height:100%;cursor:pointer}
+.fl{transform-origin:center bottom;animation:flick .5s ease-in-out infinite alternate}@keyframes flick{to{transform:scale(1.08,.92)}}
+.bsteps{margin-top:8px}.bstep{display:flex;gap:12px;padding:12px 0;border-top:1px dashed var(--soft)}.bstep>b{flex:none;width:32px;height:32px;border-radius:50%;background:#f7c6d3;color:#7a2a44;display:grid;place-items:center;font-size:16px}.bstep>div{flex:1}.bstep p{margin:0 0 8px;font-size:19px;font-weight:700}.bstep p.note{font-size:15px;font-weight:400}
+.wishes{display:flex;flex-direction:column;gap:6px;margin-bottom:4px}.wishes span{background:#fff4d6;color:#5a4a1a;border-radius:12px;padding:6px 12px;font-size:16px}
+.bcard{background:#fff4f7;color:#4a2a34;border-radius:20px;padding:18px;margin-top:14px;text-align:center}.bcard h4{font:700 24px/1.3 "Noto Serif TC",serif;margin:0 0 10px;color:#c8577a}.bcard q{display:block;font-size:19px;quotes:"「" "」"}.bcard small{display:block;font-size:14px;opacity:.75;margin-bottom:10px}.bcard p{font-size:18px}.bcard .prayer{text-align:start;background:#fff}
+#confetti{position:fixed;top:0;left:0;right:0;bottom:0;pointer-events:none;overflow:hidden;z-index:60}.cf{position:absolute;top:-20px;width:10px;height:14px;border-radius:2px;animation:fall linear forwards}@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+@media(prefers-reduced-motion:reduce){.fl{animation:none}}
 .clip{background:var(--soft);border-radius:16px;padding:8px 12px;margin-top:8px}.clip .meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px}.clip .meta span{flex:1}.clip a,.clip button{font-size:14px;min-height:40px;padding:4px 12px;border-radius:12px;text-decoration:none;color:var(--ink);border:2px solid var(--card);background:var(--card);display:inline-flex;align-items:center}
 .rv h4{font:700 19px/1.3 "Noto Serif TC",serif;margin:16px 0 4px}.rv .qt{font-size:15px;font-weight:700;margin-top:8px}
 .note{font-size:15px;opacity:.75;margin:8px 0 0}
@@ -65,6 +75,30 @@ input[type=file]{position:absolute;width:1px;height:1px;opacity:0;overflow:hidde
 <p class="sub">我與上帝的聲音日記・十二週</p>
 <div class="weeks" id="weeks" role="tablist" aria-label="選擇週次"></div>
 <div class="theme" id="theme"></div>
+<div class="row" style="justify-content:center;margin:-6px 0 16px"><button id="bdayBtn">🎂 生日驚喜</button></div>
+<div class="card bday" id="bday" hidden>
+<h3><span class="n">🎂</span>生日驚喜派對</h3>
+<div class="row bset"><label>壽星名字 <input id="bname" maxlength="8" placeholder="壽星" autocomplete="off"></label><label>幾歲 <input id="bage" type="number" min="1" max="15" inputmode="numeric" placeholder="10"></label></div>
+<p class="bigname" id="bhello">祝 壽星 生日快樂！</p>
+<div class="cake"><svg id="cake" viewBox="0 0 400 250" role="img" aria-label="生日蛋糕，點一下可以吹蠟燭"></svg></div>
+<div class="bsteps">
+<div class="bstep"><b>1</b><div><p>點亮蠟燭</p><button class="main" id="light">🔥 點蠟燭</button></div></div>
+<div class="bstep"><b>2</b><div><p>一起唱生日快樂歌</p><div class="row"><a class="btn" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=%E7%94%9F%E6%97%A5%E5%BF%AB%E6%A8%82%E6%AD%8C+%E5%85%92%E7%AB%A5">🎵 生日快樂歌</a><a class="btn" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=%E9%A1%98%E4%B8%BB%E8%B3%9C%E7%A6%8F%E4%BF%9D%E8%AD%B7%E4%BD%A0+%E8%A9%A9%E6%AD%8C">🎵 願主賜福保護你</a></div></div></div>
+<div class="bstep"><b>3</b><div><p>閉上眼睛，許下三個生日願望</p>
+<div class="wishes"><span>🌟 第一個願望：可以大聲說出來</span><span>🌟 第二個願望：可以說出來，或放在心裡</span><span>🌟 第三個願望：放在心裡，悄悄告訴上帝</span></div>
+<div class="q" style="border:0;padding-top:6px"><button class="mic" data-i="9" aria-label="錄下生日願望"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><p>新的一歲，我的願望是……<small>想說的願望可以錄下來，第十二週再回來聽</small></p><label class="imp" for="m9">匯入</label><input type="file" id="f9" accept="audio/*,video/*" capture="user"><input type="file" id="m9" accept="audio/*,video/*"><div class="list" id="l9"></div></div>
+<button id="wishdone">我許好願望了 ✨</button></div></div>
+<div class="bstep"><b>4</b><div><p>對著 iPad 用力吹熄蠟燭</p><button class="main" id="blow">💨 吹蠟燭</button><p class="note" id="blownote">按下後對著 iPad 吹一口氣；吹不熄的話，直接點蛋糕也可以喔！</p></div></div>
+</div>
+<div class="bcard" id="bcard" hidden>
+<h4 id="bctitle">給壽星的生日祝福</h4>
+<q>願耶和華賜福給你，保護你。願耶和華使他的臉光照你，賜恩給你。願耶和華向你仰臉，賜你平安。</q><small>民數記 6:24–26</small>
+<p id="bcmsg"></p>
+<div class="row" style="justify-content:center"><button class="main" id="bpray">🙏 生日祝福禱告</button></div>
+<div class="prayer" id="bptext" hidden></div>
+</div>
+</div>
+<div id="confetti" aria-hidden="true"></div>
 
 <div class="card" id="c1"><h3><span class="n">1</span>第一站｜今天的心情</h3>
 <div class="moods" id="moods"></div><p class="note" id="moodsay">選一個最像你現在的表情。</p></div>
@@ -148,7 +182,7 @@ render=function(){
   done=new Set();for(let i=1;i<=5;i++)$('c'+i).classList.remove('done');
   $('moods').querySelectorAll('button').forEach(b=>b.classList.remove('on'));
   $('moodsay').textContent='選一個最像你現在的表情。';
-  $('kidtext').hidden=true;$('teatext').hidden=true;
+  $('kidtext').hidden=true;$('teatext').hidden=true;$('l9').innerHTML='';
   $('bless').textContent=planted.includes(wk)?'🌸 '+w[6]:'';
   $('bub').textContent=wk===11?'十二週了！我們一起回頭看看你長大了多少 🌈':'嗨！我是小柴，今天陪你一起收藏這一週的感恩 🌼';
   draw();
@@ -214,7 +248,7 @@ function clipEl(c,onDel){var blob=new Blob([c.data],{type:c.type});var url=URL.c
   w.appendChild(v);w.appendChild(m);return w}
 function allClips(cb){withDb(function(){var out=[];var cur=db.transaction('clips').objectStore('clips').openCursor();cur.onsuccess=function(){var c=cur.result;if(c){out.push(c.value);c['continue']()}else cb(out)}})}
 function loadWeek(){var w0=wk;allClips(function(list){if(w0!==wk)return;list.forEach(function(c){if(c.week===wk){var L=$('l'+c.q);if(L)L.appendChild(clipEl(c))}})})}
-const addClip=function(i,blob){var fr=new FileReader();fr.onload=function(){var c={week:wk,q:+i,qtext:qsNow[+i],date:today(),type:blob.type||'audio/mp4',data:fr.result};
+const addClip=function(i,blob){var fr=new FileReader();fr.onload=function(){var c={week:wk,q:+i,qtext:(+i===9?'🎂 新的一歲，我的願望是……':qsNow[+i]),date:today(),type:blob.type||'audio/mp4',data:fr.result};
   var show=function(){$('l'+i).appendChild(clipEl(c));mark(3)};
   if(!db){show();showMsg('這次錄音沒有保存成功，請按「存到檔案」備份。');return}
   var tx=db.transaction('clips','readwrite');var r=tx.objectStore('clips').add(c);r.onsuccess=function(){c.id=r.result};tx.oncomplete=show;tx.onerror=function(){show();showMsg('這次錄音沒有保存成功，請按「存到檔案」備份。')}};fr.readAsArrayBuffer(blob)};
@@ -223,7 +257,7 @@ $('rvbtn').addEventListener('click',function(){var R=$('rv');if(R.childNodes.len
   $('rvbtn').textContent='收起回憶錄';allClips(function(list){if(!list.length){R.innerHTML='<p class="note">還沒有錄音喔，從第三站開始錄下你的聲音吧！</p>';return}
     for(var w=0;w<12;w++){var cs=list.filter(function(c){return c.week===w});if(!cs.length)continue;var h=document.createElement('h4');h.textContent='第'+(w+1)+'週・'+W[w][0];R.appendChild(h);
       cs.forEach(function(c){var t=document.createElement('div');t.className='qt';t.textContent=c.qtext||'';R.appendChild(t);R.appendChild(clipEl(c))})}})});
-$('qs').addEventListener('click',function(e){const b=e.target.closest('.mic');if(!b)return;const i=b.dataset.i;
+document.addEventListener('click',function(e){const b=e.target.closest&&e.target.closest('.mic');if(!b)return;const i=b.dataset.i;
   if(rec&&recBtn===b){rec.stop();return}
   if(rec)return;
   if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder)){$('f'+i).click();return}
@@ -232,12 +266,58 @@ $('qs').addEventListener('click',function(e){const b=e.target.closest('.mic');if
     r.ondataavailable=function(ev){if(ev.data&&ev.data.size)chunks.push(ev.data)};
     r.onstop=function(){st.getTracks().forEach(function(t){t.stop()});b.classList.remove('rec');addClip(i,new Blob(chunks,{type:r.mimeType||'audio/mp4'}));rec=null;recBtn=null};
     r.start()}).catch(function(){rec=null;recBtn=null;$('f'+i).click()})});
-$('qs').addEventListener('change',function(e){var f=e.target.files&&e.target.files[0];if(!f)return;var i=e.target.id.slice(1);if(e.target.id.charAt(0)==='m'&&f.size>60*1024*1024){showMsg('檔案太大了，請先剪短一點再匯入。');e.target.value='';return}addClip(i,f);e.target.value=''});
+document.addEventListener('change',function(e){if(!/^[fm]\d$/.test(e.target.id||''))return;var f=e.target.files&&e.target.files[0];if(!f)return;var i=e.target.id.slice(1);if(e.target.id.charAt(0)==='m'&&f.size>60*1024*1024){showMsg('檔案太大了，請先剪短一點再匯入。');e.target.value='';return}addClip(i,f);e.target.value=''});
 $('kidp').addEventListener('click',()=>{$('kidtext').hidden=!$('kidtext').hidden});
 $('teap').addEventListener('click',()=>{$('teatext').hidden=!$('teatext').hidden});
 $('praydone').addEventListener('click',()=>mark(4));
 $('seed').addEventListener('click',()=>{if(!planted.includes(wk)){planted.push(wk);save();justGrew=true}mark(5);$('weeks').querySelector(`[data-w="${wk}"]`).classList.add('planted');draw();$('bless').textContent='🌸 '+W[wk][6];$('bub').textContent=bubs[5]+' 🐾'});
 let armed=false;$('reset').addEventListener('click',()=>{if(!armed){armed=true;$('resetsay').textContent='再按一次就會清除這台 iPad 上的花園紀錄。';setTimeout(()=>{armed=false;$('resetsay').textContent=''},4000);return}planted=[];save();armed=false;$('resetsay').textContent='已清除。';render()});
 const m=location.hash.match(/^#week-(\d+)$/);if(m&&+m[1]>=1&&+m[1]<=12)wk=+m[1]-1;
+
+var lit=false,blown=false,listening=false;
+function bName(){var v=($('bname').value||'').replace(/^\s+|\s+$/g,'');return v||'壽星'}
+function bAge(){var a=parseInt($('bage').value,10);return a>0&&a<16?a:0}
+function bText(){var n=bName();$('bhello').textContent='祝 '+n+' 生日快樂！';$('bctitle').textContent='給 '+n+' 的生日祝福';
+  $('bcmsg').textContent='小柴和老師想對你說：謝謝你來到這個世界。新的一歲，願你知道自己一直被愛著；難過的時候不孤單，開心的時候有人陪你一起笑。你許下的願望，上帝都聽見了。';
+  var a=bAge();$('bptext').textContent='親愛的天父：\n謝謝祢在'+(a?a+'年前':'那一天')+'，把'+n+'帶到這個世界上，\n謝謝祢創造了獨一無二的他。\n新的一歲，求祢保守他平安、健康，\n害怕的時候給他勇氣，難過的時候安慰他，\n讓他常常感受到自己被愛。\n也求祢記念他今天許下的願望，\n照著祢美好的心意帶領他。\n願他的心裡充滿平安和喜樂，\n一天比一天更認識祢的愛。\n奉主耶穌基督的名禱告，阿們。'}
+function drawCake(){var a=bAge(),nc=a?Math.min(a,12):5,s='',x0=130,x1=270;
+  s+='<ellipse cx="200" cy="226" rx="150" ry="18" fill="#e9e2d6"/><ellipse cx="200" cy="222" rx="140" ry="14" fill="#fff"/>';
+  s+='<rect x="80" y="150" width="240" height="72" rx="14" fill="#f4a7c0"/><rect x="80" y="150" width="240" height="18" rx="9" fill="#fbd3df"/>';
+  s+='<rect x="110" y="100" width="180" height="56" rx="12" fill="#fff4d6"/><path d="M110 112 Q125 128 140 112 Q155 128 170 112 Q185 128 200 112 Q215 128 230 112 Q245 128 260 112 Q275 128 290 112 L290 104 Q290 100 286 100 L114 100 Q110 100 110 104 Z" fill="#fff"/>';
+  var sp=['#7da86f','#f2c94c','#a0c4ff','#e8665f','#c9a6e0'];for(var k=0;k<14;k++)s+='<rect x="'+(92+k*16)+'" y="'+(178+(k%3)*12)+'" width="7" height="3" rx="1.5" fill="'+sp[k%5]+'" transform="rotate('+((k*37)%60-30)+' '+(95+k*16)+' '+(180+(k%3)*12)+')"/>';
+  s+='<text x="200" y="205" text-anchor="middle" font-size="20" font-weight="700" fill="#fff" font-family="Noto Sans TC">Happy Birthday</text>';
+  for(var c=0;c<nc;c++){var x=nc===1?200:x0+(x1-x0)*c/(nc-1);
+    s+='<rect x="'+(x-4)+'" y="62" width="8" height="40" rx="3" fill="'+(c%2?'#a0c4ff':'#f7d08a')+'"/><path d="M'+(x-4)+' 72 L'+(x+4)+' 66 M'+(x-4)+' 84 L'+(x+4)+' 78 M'+(x-4)+' 96 L'+(x+4)+' 90" stroke="#fff" stroke-width="2"/><line x1="'+x+'" y1="62" x2="'+x+'" y2="56" stroke="#5a4a3a" stroke-width="1.5"/>';
+    if(lit&&!blown)s+='<g class="fl" style="transform-box:fill-box"><ellipse cx="'+x+'" cy="46" rx="7" ry="12" fill="#f7a23b"/><ellipse cx="'+x+'" cy="49" rx="3.5" ry="7" fill="#fff1a8"/></g>';
+    if(blown)s+='<path d="M'+x+' 54 q-6 -8 0 -16 q6 -8 0 -16" stroke="#c9c9c9" stroke-width="2" fill="none" opacity=".7"/>'}
+  $('cake').innerHTML=s}
+function confetti(){try{if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return}catch(err){}
+  var box=$('confetti'),cols=['#f4a7c0','#f2c94c','#a0c4ff','#7da86f','#e8665f','#c9a6e0'];
+  for(var k=0;k<80;k++){var d=document.createElement('div');d.className='cf';d.style.left=Math.random()*100+'%';d.style.background=cols[k%6];d.style.animationDuration=(2.2+Math.random()*2)+'s';d.style.animationDelay=(Math.random()*.6)+'s';box.appendChild(d)}
+  setTimeout(function(){box.innerHTML=''},5200)}
+function blowOut(){if(!lit||blown)return;blown=true;listening=false;drawCake();confetti();
+  $('bub').textContent='生日快樂，'+bName()+'！🎉 你是上帝送給大家的禮物！';$('blownote').textContent='蠟燭吹熄了！願望一定會被聽見 ✨';
+  bText();$('bcard').hidden=false;setTimeout(function(){try{$('bcard').scrollIntoView({behavior:'smooth',block:'center'})}catch(err){}},600)}
+function listenBlow(){if(!lit){$('blownote').textContent='要先點蠟燭喔！🔥';return}if(blown||listening)return;
+  var AC=window.AudioContext||window.webkitAudioContext;
+  if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&AC)){$('blownote').textContent='直接點一下蛋糕，就能吹熄蠟燭喔！';return}
+  listening=true;$('blownote').textContent='小柴在聽……用力吹一口氣！💨';
+  navigator.mediaDevices.getUserMedia({audio:true}).then(function(st){var ctx=new AC(),src=ctx.createMediaStreamSource(st),an=ctx.createAnalyser();an.fftSize=512;src.connect(an);var buf=new Uint8Array(an.fftSize),t0=Date.now(),hits=0;
+    var stop=function(){try{st.getTracks().forEach(function(t){t.stop()});ctx.close()}catch(err){}};
+    (function tick(){if(!listening||blown){stop();return}an.getByteTimeDomainData(buf);var sum=0;for(var k=0;k<buf.length;k++){var v=(buf[k]-128)/128;sum+=v*v}var rms=Math.sqrt(sum/buf.length);
+      if(rms>0.22)hits++;else hits=Math.max(0,hits-1);
+      if(hits>=4){stop();blowOut();return}
+      if(Date.now()-t0>9000){listening=false;stop();$('blownote').textContent='沒聽到吹氣聲，再按一次吹蠟燭，或直接點蛋糕也可以喔！';return}
+      requestAnimationFrame(tick)})()}).catch(function(){listening=false;$('blownote').textContent='直接點一下蛋糕，就能吹熄蠟燭喔！'})}
+try{$('bname').value=localStorage.getItem('bdayName')||'';$('bage').value=localStorage.getItem('bdayAge')||''}catch(err){}
+$('bname').addEventListener('input',function(){try{localStorage.setItem('bdayName',$('bname').value)}catch(err){}bText()});
+$('bage').addEventListener('input',function(){try{localStorage.setItem('bdayAge',$('bage').value)}catch(err){}drawCake();bText()});
+$('bdayBtn').addEventListener('click',function(){var b=$('bday');b.hidden=!b.hidden;$('bdayBtn').textContent=b.hidden?'🎂 生日驚喜':'收起生日驚喜';if(!b.hidden){$('bub').textContent='今天有人過生日嗎？我們一起來慶祝吧！🎂';try{b.scrollIntoView({behavior:'smooth',block:'start'})}catch(err){}}});
+$('light').addEventListener('click',function(){lit=true;blown=false;$('bcard').hidden=true;drawCake();$('bub').textContent='蠟燭點好了！一起唱生日快樂歌吧 🎵';$('blownote').textContent='按下後對著 iPad 吹一口氣；吹不熄的話，直接點蛋糕也可以喔！'});
+$('wishdone').addEventListener('click',function(){$('bub').textContent='願望收好了！現在用力吹熄蠟燭吧 💨'});
+$('cake').addEventListener('click',function(){if(lit&&!blown)blowOut();else if(!lit)$('blownote').textContent='要先點蠟燭喔！🔥'});
+$('blow').addEventListener('click',listenBlow);
+$('bpray').addEventListener('click',function(){$('bptext').hidden=!$('bptext').hidden});
+drawCake();bText();
 try{render()}catch(err){window.onerror(String(err),'',0)}
 })();</script></body></html>
